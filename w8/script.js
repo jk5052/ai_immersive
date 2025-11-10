@@ -1,5 +1,5 @@
-// OpenAI API Configuration - Load from private config
-let OPENAI_API_KEY = '';
+// Unsplash API Configuration - Load from private config
+let UNSPLASH_API_KEY = '';
 
 // Load API key from private config
 async function loadAPIKey() {
@@ -9,7 +9,7 @@ async function loadAPIKey() {
             throw new Error('Config file not found. Please create private/config.json');
         }
         const config = await response.json();
-        OPENAI_API_KEY = config.OPENAI_API_KEY;
+        UNSPLASH_API_KEY = config.UNSPLASH_API_KEY;
         console.log('✅ API Key loaded successfully');
     } catch (error) {
         console.error('❌ Failed to load API key:', error);
@@ -348,21 +348,28 @@ async function generateNewWorld() {
         console.log('✅ API 응답 받음:', data);
         const imageUrl = data.data[0].url;
 
-        console.log('🖼️ 이미지 로딩 중...', imageUrl);
-        
+        // Use proxy to avoid CORS issues
+        const proxyUrl = `http://localhost:3000/api/proxy-image?url=${encodeURIComponent(imageUrl)}`;
+
+        console.log('🖼️ 이미지 로딩 중...', proxyUrl);
+
         // Load texture
         const textureLoader = new THREE.TextureLoader();
         textureLoader.load(
-            imageUrl, 
+            proxyUrl,
             (texture) => {
                 console.log('✅ AI 배경 로드 완료!');
-                
+
+                // Flip texture to match inverted sphere geometry
+                texture.flipY = false;
+                texture.needsUpdate = true;
+
                 // Replace gradient with AI image
                 const newMaterial = new THREE.MeshBasicMaterial({
                     map: texture,
-                    side: THREE.BackSide
+                    side: THREE.FrontSide  // Changed from BackSide
                 });
-                
+
                 sphereBackground.material.dispose();
                 sphereBackground.material = newMaterial;
             },
