@@ -1,0 +1,11 @@
+# API Keys and Private Configuration
+private/config.json
+private/config.js
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# OS
+.DS_Store
+.env

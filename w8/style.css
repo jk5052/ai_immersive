@@ -1,0 +1,195 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+    background: #000;
+}
+
+/* Three.js Container - Full Screen 3D Background */
+#threejs-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+}
+
+#threejs-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Blood Overlay Effect */
+.blood-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at center, 
+        rgba(139, 0, 0, 0.95) 0%, 
+        rgba(139, 0, 0, 0.8) 20%,
+        rgba(139, 0, 0, 0.6) 40%,
+        transparent 70%);
+}
+
+.blood-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(220, 20, 20, 0.9) 0%, transparent 3%),
+        radial-gradient(circle at 80% 20%, rgba(220, 20, 20, 0.7) 0%, transparent 4%),
+        radial-gradient(circle at 50% 50%, rgba(220, 20, 20, 1) 0%, transparent 5%),
+        radial-gradient(circle at 30% 70%, rgba(220, 20, 20, 0.8) 0%, transparent 3%),
+        radial-gradient(circle at 70% 80%, rgba(220, 20, 20, 0.9) 0%, transparent 4%),
+        radial-gradient(circle at 10% 90%, rgba(220, 20, 20, 0.7) 0%, transparent 3%),
+        radial-gradient(circle at 90% 70%, rgba(220, 20, 20, 0.8) 0%, transparent 3%);
+    opacity: 0;
+}
+
+.blood-overlay.active {
+    animation: bloodSplatter 0.4s ease-out forwards;
+}
+
+.blood-overlay.active::before {
+    animation: bloodDrops 0.4s ease-out forwards;
+}
+
+@keyframes bloodSplatter {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(2);
+    }
+}
+
+@keyframes bloodDrops {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    30% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(150px);
+    }
+}
+
+/* UI Overlay */
+.ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 50;
+    pointer-events: none;
+}
+
+/* Status Display */
+.status {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    padding: 20px 30px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid rgba(0, 255, 255, 0.8);
+    border-radius: 15px;
+    color: #00ffff;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+}
+
+/* Blink Counter */
+.blink-counter {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    padding: 20px 30px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid rgba(255, 0, 255, 0.8);
+    border-radius: 15px;
+    color: #ff00ff;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
+    backdrop-filter: blur(10px);
+}
+
+#blinkCount {
+    font-size: 32px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+}
+
+/* World Name Display */
+.world-name {
+    position: fixed;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 25px 50px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 3px solid rgba(255, 255, 0, 0.8);
+    border-radius: 20px;
+    color: #ffff00;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    box-shadow: 0 0 40px rgba(255, 255, 0, 0.6);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    text-shadow: 0 0 20px rgba(255, 255, 0, 0.8);
+}
+
+.world-name.show {
+    opacity: 1;
+}
+
+/* Pulsing glow effect */
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 50px rgba(0, 255, 255, 1);
+    }
+}
+
+.status {
+    animation: pulse 2s ease-in-out infinite;
+}

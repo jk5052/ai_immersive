@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiverse 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Three.js Canvas (3D World Background) -->
+    <div id="threejs-container"></div>
+
+    <!-- Hidden Webcam -->
+    <video id="webcam" autoplay playsinline style="display: none;"></video>
+    <canvas id="canvas" style="display: none;"></canvas>
+
+    <!-- Blood Splatter Effect -->
+    <div id="bloodOverlay" class="blood-overlay"></div>
+
+    <!-- UI Overlay -->
+    <div class="ui-overlay">
+        <div class="status">
+            <span id="statusText">초기화 중...</span>
+        </div>
+        <div class="blink-counter">
+            깨어난 횟수: <span id="blinkCount">0</span>
+        </div>
+        <div class="world-name" id="worldName"></div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
